@@ -104,17 +104,13 @@ class AccueilFragment : Fragment() {
         simpleVideoView!!.setVideoURI(Uri.parse("android.resource://"
                 + requireContext().packageName + "/" + R.raw.video))
 
-        simpleVideoView!!.requestFocus()
-
-        // starting the video
-        simpleVideoView!!.start()
+        // Show a preview without playing audio automatically.
+        simpleVideoView!!.setOnPreparedListener { simpleVideoView?.seekTo(1) }
 
         // display a toast message
         // after the video is completed
         simpleVideoView!!.setOnCompletionListener {
-            Toast.makeText(requireContext(), "Video completed",
-                Toast.LENGTH_LONG).show()
-            true
+            simpleVideoView?.seekTo(1)
         }
 
         // display a toast message if any
@@ -138,15 +134,28 @@ class AccueilFragment : Fragment() {
                     currentPage = 0
                 }
                 activity?.runOnUiThread {
-                    viewPager.setCurrentItem(currentPage, true)
+                    if (isVisible && view != null) viewPager.setCurrentItem(currentPage, true)
                 }
             }
         }, 3000, 3000) // Change images every 3 seconds
     }
 
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (hidden) simpleVideoView?.pause()
+    }
+
+    override fun onPause() {
+        simpleVideoView?.pause()
+        super.onPause()
+    }
+
     override fun onDestroyView() {
+        timer.cancel()
+        simpleVideoView?.stopPlayback()
+        simpleVideoView = null
+        mediaControls = null
         super.onDestroyView()
-        timer.cancel() // Cancel the timer to stop carousel rotation
     }
 
 }
