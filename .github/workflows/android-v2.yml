@@ -25,7 +25,7 @@ jobs:
         run: |
           SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
           test -x "$SDKMANAGER"
-          "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
       - name: Build and unit test
         run: bash gradlew --no-daemon :arvag2:testDebugUnitTest :arvag2:assembleDebug
       - name: Verify target SDK, signature, alignment and checksum
