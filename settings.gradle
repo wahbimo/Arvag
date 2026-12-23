@@ -13,5 +13,6 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Arvag"
-include ':app'
-include ':benchmark'
+include ':arvag2'
+// Legacy app and benchmark are intentionally preserved in source but are not
+// built here. The recovery/android-1.1 branch keeps their original build.
