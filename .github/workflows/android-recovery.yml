@@ -1,0 +1,42 @@
+name: Android recovery APK
+
+on:
+  push:
+    branches:
+      - recovery/android-1.1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" "platforms;android-33" "build-tools;33.0.2"
+      - name: Run unit tests and assemble test APK
+        run: bash gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Verify APK and create checksum
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Arvag-1.1-recovery-test.apk
+          "${ANDROID_HOME}/build-tools/33.0.2/apksigner" verify --verbose --print-certs dist/Arvag-1.1-recovery-test.apk
+          (cd dist && sha256sum Arvag-1.1-recovery-test.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arvag-1.1-recovery-test
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
