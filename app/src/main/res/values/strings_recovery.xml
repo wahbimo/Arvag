@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="directory_title">Commerces et ports</string>
+    <string name="directory_description">Annuaire historique du POC (2023). Touchez un lieu pour le situer dans votre application de cartographie.</string>
+    <string name="directory_search_hint">Ville, adresse ou enseigne</string>
+    <string name="directory_all">Toutes les catégories</string>
+    <string name="directory_filter">Filtrer les lieux par catégorie</string>
+    <string name="directory_empty">Aucun lieu trouvé.</string>
+    <string name="directory_partial">%1$s — Certaines données sont indisponibles.</string>
+    <string name="directory_no_map_app">Aucune application de cartographie ou navigateur disponible.</string>
+    <plurals name="directory_count">
+        <item quantity="one">%d lieu</item>
+        <item quantity="other">%d lieux</item>
+    </plurals>
+    <string name="wishlist_clear_title">Vider les favoris ?</string>
+    <string name="wishlist_clear_message">Tous les produits enregistrés seront retirés de vos favoris.</string>
+    <string name="wishlist_clear_confirm">Vider</string>
+</resources>

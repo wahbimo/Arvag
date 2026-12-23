@@ -21,7 +21,18 @@ import kotlinx.coroutines.launch
 /**
  * A dialog fragment that displays detailed information about a product.
  */
-class DetailedFragment (private var product:Product) : DialogFragment() {
+class DetailedFragment : DialogFragment() {
+    @Suppress("DEPRECATION")
+    private val product: Product by lazy {
+        requireNotNull(requireArguments().getParcelable<Product>("product"))
+    }
+
+    companion object {
+        fun newInstance(product: Product) = DetailedFragment().apply {
+            arguments = Bundle().apply { putParcelable("product", product) }
+        }
+    }
+
     private lateinit var productImageView: ImageView
     private lateinit var nameTextView: TextView
     private lateinit var brandTextView: TextView
@@ -40,9 +51,7 @@ class DetailedFragment (private var product:Product) : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initializeVariables()
-        if (product != null){
-            setDataToWidgets()
-        }
+        setDataToWidgets()
         isProductInDB(product)
         quitFragment.setOnClickListener{
             dismiss()
@@ -121,7 +130,7 @@ class DetailedFragment (private var product:Product) : DialogFragment() {
      */
 
     private fun addProductToDB(product: Product){
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             val allProductsInDB = ProductDataBase(requireContext()).productDao().getAllProducts()
             if (product !in allProductsInDB){
                 ProductDataBase(requireContext()).productDao().insertProduct(product)
@@ -141,7 +150,7 @@ class DetailedFragment (private var product:Product) : DialogFragment() {
      * @param product The product to check.
      */
     private fun isProductInDB(product: Product){
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             val allProductsInDB = ProductDataBase(requireContext()).productDao().getAllProducts()
             if (product in allProductsInDB){
                 addToWishlistButton.setIconTintResource(R.color.red)

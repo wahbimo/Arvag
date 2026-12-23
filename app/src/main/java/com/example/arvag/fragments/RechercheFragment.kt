@@ -314,7 +314,7 @@ class RechercheFragment : Fragment(), IProductLoadListener, ICategoryLoadListene
 
     override fun onItemClickListener(view:View?,position:Int) {
         //Toast.makeText(context,productsAdapter.getList()[position].name, Toast.LENGTH_SHORT).show()
-        val detailedFragment = DetailedFragment(productsAdapter.getList()[position])
+        val detailedFragment = DetailedFragment.newInstance(productsAdapter.getList()[position])
         detailedFragment.show(parentFragmentManager, "DetailedFragment")
     }
 
